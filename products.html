@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>产品设计展厅</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #eef0e8;
+    color: #182c25;
+    font-family: system-ui, sans-serif;
+  }
+  main { width: min(100%, 880px); margin: auto; padding: 52px 20px; }
+  header { display: flex; align-items: end; justify-content: space-between; gap: 8px; }
+  .eyebrow { margin: 0 0 8px; color: #496158; font-size: 12px; letter-spacing: .14em; }
+  h1 { margin: 0; font-size: clamp(26px, 6vw, 48px); }
+  .controls { display: flex; gap: 8px; }
+  button {
+    width: 44px; height: 44px; border: 1px solid #768980;
+    border-radius: 50%; background: #fff; color: #182c25;
+    font-size: 22px; cursor: pointer;
+  }
+  .track {
+    display: flex; gap: 16px; margin-top: 24px; padding-bottom: 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    scrollbar-color: #83978d transparent;
+  }
+  .card {
+    flex: 0 0 100%; overflow: hidden; scroll-snap-align: start;
+    background: #fffdf7; border-radius: 22px;
+  }
+  .art { display: grid; place-items: center; height: clamp(180px, 34vw, 290px); }
+  .art svg { width: min(60%, 220px); height: 86%; }
+  .lamp { background: #c5d9cf; color: #28584b; }
+  .bottle { background: #dfcfb7; color: #624c35; }
+  .seat { background: #c9d4e4; color: #354f6c; }
+  .copy { padding: 22px; }
+  h2 { margin: 0 0 6px; }
+  .copy p, .hint { margin: 0; color: #496158; }
+  .hint { margin-top: 12px; font-size: 14px; }
+  :focus-visible { outline: 3px solid #27634f; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="eyebrow">PRODUCT DESIGN / 01–03</p><h1>产品设计展厅</h1></div>
+    <div class="controls">
+      <button id="prev" aria-label="上一款">←</button>
+      <button id="next" aria-label="下一款">→</button>
+    </div>
+  </header>
+
+  <div class="track" id="track" tabindex="0" role="region" aria-label="产品列表">
+    <article class="card">
+      <div class="art lamp">
+        <svg viewBox="0 0 160 140" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M45 27h70l18 43H27zM80 70v48M52 118h56"/>
+          <path d="M67 83l-8 13m34-13 8 13" opacity=".45"/>
+        </svg>
+      </div>
+      <div class="copy"><p class="eyebrow">01 / LIGHTING</p><h2>弧光台灯</h2><p>给桌角留一束柔和的光。</p></div>
+    </article>
+
+    <article class="card">
+      <div class="art bottle">
+        <svg viewBox="0 0 160 140" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round">
+          <path d="M64 17h32v19H64zM65 36v9c-13 5-19 13-19 23v42c0 9 7 15 15 15h38c8 0 15-6 15-15V68c0-10-6-18-19-23v-9M46 88h68"/>
+        </svg>
+      </div>
+      <div class="copy"><p class="eyebrow">02 / OUTDOOR</p><h2>山径水壶</h2><p>窄身轮廓，方便随手握取。</p></div>
+    </article>
+
+    <article class="card">
+      <div class="art seat">
+        <svg viewBox="0 0 160 140" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M41 32h65v40H41zM33 73h85v16H33zM45 89l-8 36m66-36 8 36"/>
+          <path d="M49 108h51" opacity=".45"/>
+        </svg>
+      </div>
+      <div class="copy"><p class="eyebrow">03 / FURNITURE</p><h2>栖木座椅</h2><p>用简洁的线条勾出轻盈的结构。</p></div>
+    </article>
+  </div>
+  <p class="hint">左右滑动，或点击右上角箭头切换产品。</p>
+</main>
+
+<script>
+  const track = document.querySelector("#track");
+  const cards = [...track.querySelectorAll(".card")];
+
+  function move(step) {
+    const distance = cards[1].offsetLeft - cards[0].offsetLeft;
+    const current = Math.round(track.scrollLeft / distance);
+    const next = Math.max(0, Math.min(cards.length - 1, current + step));
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollTo({ left: next * distance, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
+  document.querySelector("#prev").addEventListener("click", () => move(-1));
+  document.querySelector("#next").addEventListener("click", () => move(1));
+</script>
+</body>
+</html>
